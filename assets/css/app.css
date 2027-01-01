@@ -1,0 +1,829 @@
+@import url("https://fonts.googleapis.com/css2?family=K2D:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap");
+
+:root {
+  /* สีหลัก (--bp) สีทอง/สีเน้น (--gp) ฟอนต์ (--bf) — ผู้ดูแลเปลี่ยนได้ที่เมนู "หน้าตาเว็บไซต์" */
+  --bp: #17624a;
+  --gp: #d4a72c;
+  --bg: #f5f3ee;
+  --surface: #ffffff;
+  --surface-2: #f0eee7;
+  --ink: #1d2420;
+  --ink-2: #4d5852;
+  --ink-3: #7c8680;
+  --line: #e0ddd3;
+  --brand: var(--bp);
+  --brand-2: color-mix(in srgb, var(--bp) 75%, #000);
+  --brand-soft: color-mix(in srgb, var(--bp) 12%, #fff);
+  --accent: #d9822b;
+  --accent-soft: #fbeedd;
+  --ok: #2f7d4f;
+  --ok-soft: #e2f2e8;
+  --warn: #a8640f;
+  --warn-soft: #fbefd9;
+  --bad: #b23b3b;
+  --bad-soft: #f8e3e1;
+  --radius: 14px;
+  --shadow: 0 1px 2px color-mix(in srgb, color-mix(in srgb, var(--bp) 34%, #000) 6%, transparent), 0 6px 18px color-mix(in srgb, color-mix(in srgb, var(--bp) 34%, #000) 6%, transparent);
+  --font: var(--bf, "K2D"), "K2D", "Leelawadee UI", "Tahoma", system-ui, sans-serif;
+  --read: var(--bf, "K2D"), "K2D", "Leelawadee UI", "Tahoma", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #131815; --surface: #1b211e; --surface-2: #232a26; --ink: #e9eeeb; --ink-2: #b4beb8; --ink-3: #87918b;
+    --line: #2f3833; --brand: color-mix(in srgb, var(--bp) 66%, #fff); --brand-2: color-mix(in srgb, var(--bp) 47%, #fff); --brand-soft: color-mix(in srgb, var(--bp) 63%, #000); --accent: #e9a35a; --accent-soft: #3a2d1d;
+    --ok: #6fcf97; --ok-soft: #1d3527; --warn: #e9b35a; --warn-soft: #3a2f1b; --bad: #f08a80; --bad-soft: #3e2422;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 6px 18px rgba(0,0,0,.25);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #131815; --surface: #1b211e; --surface-2: #232a26; --ink: #e9eeeb; --ink-2: #b4beb8; --ink-3: #87918b;
+  --line: #2f3833; --brand: color-mix(in srgb, var(--bp) 66%, #fff); --brand-2: color-mix(in srgb, var(--bp) 47%, #fff); --brand-soft: color-mix(in srgb, var(--bp) 63%, #000); --accent: #e9a35a; --accent-soft: #3a2d1d;
+  --ok: #6fcf97; --ok-soft: #1d3527; --warn: #e9b35a; --warn-soft: #3a2f1b; --bad: #f08a80; --bad-soft: #3e2422;
+  --shadow: 0 1px 2px rgba(0,0,0,.3), 0 6px 18px rgba(0,0,0,.25);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+a { color: var(--brand); }
+h1, h2, h3, h4 { line-height: 1.3; margin: 0 0 .5em; font-weight: 600; }
+h1 { font-size: 1.6rem; } h2 { font-size: 1.3rem; } h3 { font-size: 1.1rem; }
+p { margin: 0 0 .8em; }
+code { background: var(--surface-2); padding: 1px 6px; border-radius: 6px; font-size: .9em; }
+.muted { color: var(--ink-3); }
+.small { font-size: .875rem; }
+.hidden { display: none !important; }
+.row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.row.end { justify-content: flex-end; }
+.row.between { justify-content: space-between; }
+.grow { flex: 1; }
+.stack > * + * { margin-top: 12px; }
+
+.demo-banner { background: var(--accent-soft); color: var(--warn); padding: 8px 16px; font-size: .85rem; text-align: center; display: flex; flex-wrap: wrap; gap: 6px 14px; justify-content: center; align-items: center; }
+.demo-links { display: inline-flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+.demo-links a, .demo-links button { font: inherit; font-size: .82rem; padding: 3px 10px; border-radius: 99px; border: 1px solid var(--warn); color: var(--warn); background: transparent; text-decoration: none; cursor: pointer; white-space: nowrap; max-width: calc(100vw - 32px); }
+.demo-links a.on { background: var(--warn); color: var(--surface); }
+.demo-acc .btn { white-space: normal; text-align: left; justify-content: flex-start; }
+
+/* ---------- top bar ---------- */
+.topbar { background: var(--brand-2); color: #fff; }
+:root[data-theme="dark"] .topbar { background: color-mix(in srgb, var(--bp) 44%, #000); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .topbar { background: color-mix(in srgb, var(--bp) 44%, #000); } }
+.topbar .in { max-width: 1080px; margin: 0 auto; padding: 12px 16px; display: flex; align-items: center; gap: 12px; }
+.logo { width: 38px; height: 38px; border-radius: 10px; background: rgba(255,255,255,.14); display: grid; place-items: center; flex: none; }
+.logo svg { width: 22px; height: 22px; }
+.brand-name { font-weight: 600; font-size: 1.02rem; line-height: 1.2; }
+.brand-sub { font-size: .78rem; opacity: .75; }
+.topbar .spacer { flex: 1; }
+.topbar .user { text-align: right; font-size: .85rem; line-height: 1.3; }
+.topbar .btn.ghost { color: #fff; border-color: rgba(255,255,255,.35); }
+.topbar .btn.ghost:hover { background: rgba(255,255,255,.1); }
+
+.wrap { max-width: 1080px; margin: 0 auto; padding: 20px 16px 60px; }
+.narrow { max-width: 760px; }
+
+/* ---------- buttons & inputs ---------- */
+.btn { font: inherit; font-size: .95rem; border-radius: 10px; padding: 9px 16px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; display: inline-flex; align-items: center; gap: 6px; text-decoration: none; transition: background .15s, border-color .15s, transform .05s; min-height: 42px; }
+.btn:hover { border-color: var(--ink-3); }
+.btn:active { transform: translateY(1px); }
+.btn.primary { background: var(--brand); border-color: var(--brand); color: #fff; }
+.btn.primary:hover { background: var(--brand-2); }
+:root[data-theme="dark"] .btn.primary { color: color-mix(in srgb, var(--bp) 27%, #000); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn.primary { color: color-mix(in srgb, var(--bp) 27%, #000); } }
+.btn.accent { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn.ghost { background: transparent; }
+.btn.danger { color: var(--bad); }
+.btn.sm { padding: 5px 10px; font-size: .85rem; min-height: 34px; }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+.btn.block { width: 100%; justify-content: center; }
+
+label.f { display: block; font-size: .875rem; color: var(--ink-2); margin-bottom: 4px; font-weight: 500; }
+input[type=text], input[type=password], input[type=email], input[type=url], input[type=number], select, textarea {
+  font: inherit; width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); min-height: 44px;
+}
+input:focus, select:focus, textarea:focus, .editor:focus { outline: 2px solid var(--brand); outline-offset: 1px; border-color: transparent; }
+textarea { min-height: 70px; resize: vertical; }
+
+/* ---------- cards ---------- */
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); }
+.card + .card { margin-top: 16px; }
+.card h2 { display: flex; align-items: center; gap: 10px; }
+.num-badge { width: 30px; height: 30px; border-radius: 50%; background: var(--brand-soft); color: var(--brand); display: inline-grid; place-items: center; font-size: .95rem; flex: none; }
+
+.chip { display: inline-flex; align-items: center; gap: 4px; font-size: .78rem; padding: 2px 9px; border-radius: 99px; background: var(--surface-2); color: var(--ink-2); white-space: nowrap; }
+.chip.ok { background: var(--ok-soft); color: var(--ok); }
+.chip.warn { background: var(--warn-soft); color: var(--warn); }
+.chip.bad { background: var(--bad-soft); color: var(--bad); }
+.chip.brand { background: var(--brand-soft); color: var(--brand); }
+
+.notice { padding: 12px 14px; border-radius: 10px; background: var(--brand-soft); color: var(--ink); font-size: .92rem; }
+.notice.warn { background: var(--warn-soft); }
+.notice.bad { background: var(--bad-soft); }
+
+/* ---------- login ---------- */
+.login-page { min-height: 100vh; display: grid; grid-template-rows: auto 1fr; }
+.login-shell { display: grid; place-items: center; padding: 28px 16px; }
+.login-card { width: 100%; max-width: 420px; }
+.login-hero { text-align: center; margin-bottom: 18px; }
+.login-hero .big-logo { width: 64px; height: 64px; border-radius: 18px; background: var(--brand); color: #fff; display: inline-grid; place-items: center; margin-bottom: 10px; }
+.login-hero .big-logo svg { width: 34px; height: 34px; }
+.pw-wrap { position: relative; }
+.pw-wrap button { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); border: 0; background: none; color: var(--ink-3); cursor: pointer; font: inherit; font-size: .8rem; padding: 6px; }
+.hint { font-size: .8rem; color: var(--ink-3); margin-top: 4px; }
+.err { color: var(--bad); font-size: .9rem; min-height: 1.4em; }
+
+/* ---------- classroom ---------- */
+.term-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
+.term-head .term { font-size: .9rem; color: var(--brand); font-weight: 600; background: var(--brand-soft); padding: 4px 12px; border-radius: 99px; display: inline-block; margin-bottom: 6px; }
+.course-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+.course-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; display: flex; flex-direction: column; gap: 10px; text-decoration: none; color: inherit; box-shadow: var(--shadow); transition: border-color .15s, transform .15s; position: relative; overflow: hidden; }
+.course-card::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 5px; background: var(--brand); }
+.course-card.empty::before { background: var(--line); }
+.course-card:hover { border-color: var(--brand); transform: translateY(-2px); }
+.course-card .code { font-size: .8rem; color: var(--ink-3); letter-spacing: .02em; }
+.course-card .name { font-weight: 600; font-size: 1.05rem; line-height: 1.35; }
+.course-card .meta { display: flex; gap: 6px; flex-wrap: wrap; margin-top: auto; }
+.score-pill { position: absolute; top: 14px; right: 14px; font-weight: 700; color: var(--brand); font-size: .95rem; }
+
+/* ---------- course page ---------- */
+.crumb { font-size: .9rem; margin-bottom: 10px; }
+.crumb a { text-decoration: none; }
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 14px 0 18px; }
+.step { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; cursor: pointer; text-align: left; font: inherit; color: inherit; display: flex; gap: 10px; align-items: center; }
+.step .n { width: 26px; height: 26px; border-radius: 50%; background: var(--surface-2); display: grid; place-items: center; font-size: .85rem; flex: none; }
+.step.done .n { background: var(--ok); color: #fff; }
+.step.active { border-color: var(--brand); box-shadow: 0 0 0 2px var(--brand-soft); }
+.step .t { font-size: .9rem; font-weight: 600; line-height: 1.2; }
+.step .s { font-size: .75rem; color: var(--ink-3); }
+.step.locked { opacity: .55; }
+@media (max-width: 560px) { .step .s { display: none; } .step { padding: 8px; gap: 6px; } .step .t { font-size: .8rem; } }
+
+.video-box { position: relative; width: 100%; aspect-ratio: 16/9; background: #000; border-radius: 12px; overflow: hidden; }
+.video-box > div:not(.q-overlay), .video-box iframe, .video-box video { position: absolute; inset: 0; width: 100% !important; height: 100% !important; border: 0; }
+.q-overlay { position: absolute; inset: 0; background: color-mix(in srgb, color-mix(in srgb, var(--bp) 21%, #000) 78%, transparent); display: flex; align-items: center; justify-content: center; padding: 14px; z-index: 5; overflow: auto; }
+.q-panel { background: var(--surface); color: var(--ink); border-radius: 14px; padding: 18px; width: 100%; max-width: 560px; max-height: 100%; overflow: auto; }
+.q-panel .qtime { font-size: .8rem; color: var(--accent); font-weight: 600; }
+.q-panel .qtext { font-size: 1.05rem; font-weight: 600; margin: 4px 0 12px; }
+.choices { display: grid; gap: 8px; }
+.choice { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; cursor: pointer; background: var(--surface); }
+.choice:hover { border-color: var(--brand); }
+.choice input { margin-top: 5px; accent-color: var(--brand); width: 18px; height: 18px; flex: none; }
+.choice.sel { border-color: var(--brand); background: var(--brand-soft); }
+.vq-progress { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 12px; }
+.vq-dot { font-size: .78rem; padding: 2px 9px; border-radius: 99px; background: var(--surface-2); color: var(--ink-3); }
+.vq-dot.done { background: var(--ok-soft); color: var(--ok); }
+
+.article { font-family: var(--read); font-size: 1.08rem; line-height: 1.85; }
+.article h1, .article h2, .article h3 { font-family: var(--font); margin-top: 1.2em; }
+.article img { max-width: 100%; height: auto; border-radius: 10px; }
+.article blockquote { border-left: 4px solid var(--brand); margin: 1em 0; padding: 4px 14px; background: var(--brand-soft); border-radius: 0 10px 10px 0; }
+.article table { border-collapse: collapse; width: 100%; font-size: .95rem; line-height: 1.6; }
+.article td, .article th { border: 1px solid var(--line); padding: 6px 8px; }
+.article iframe { width: 100%; aspect-ratio: 16/9; border: 0; border-radius: 10px; }
+
+.quiz-q { padding: 14px 0; border-top: 1px solid var(--line); }
+.quiz-q:first-of-type { border-top: 0; }
+.quiz-q .qn { font-weight: 600; margin-bottom: 8px; }
+.result-box { text-align: center; padding: 24px 10px; }
+.result-box .big { font-size: 2.6rem; font-weight: 700; color: var(--brand); line-height: 1; }
+
+/* ---------- modal & toast ---------- */
+.modal-back { position: fixed; inset: 0; background: color-mix(in srgb, color-mix(in srgb, var(--bp) 21%, #000) 50%, transparent); display: grid; place-items: center; z-index: 50; padding: 16px; }
+.modal { background: var(--surface); border-radius: 16px; padding: 20px; width: 100%; max-width: 640px; max-height: 90vh; overflow: auto; box-shadow: var(--shadow); }
+.modal.small { max-width: 400px; }
+.toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 30px); background: var(--ink); color: var(--bg); padding: 10px 18px; border-radius: 10px; opacity: 0; transition: .25s; z-index: 60; pointer-events: none; max-width: calc(100% - 32px); }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+.toast.bad { background: var(--bad); color: #fff; }
+.toast.ok { background: var(--ok); color: #fff; }
+
+/* ---------- admin ---------- */
+.admin-layout { display: grid; grid-template-columns: 220px 1fr; gap: 20px; max-width: 1240px; margin: 0 auto; padding: 20px 16px 60px; }
+.side { position: sticky; top: 12px; align-self: start; display: flex; flex-direction: column; gap: 4px; }
+.side a { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 10px; color: var(--ink-2); text-decoration: none; font-size: .95rem; }
+.side a:hover { background: var(--surface-2); }
+.side a.on { background: var(--brand-soft); color: var(--brand); font-weight: 600; }
+.side .sem { font-size: .8rem; color: var(--ink-3); padding: 0 12px 8px; }
+@media (max-width: 820px) {
+  .admin-layout { grid-template-columns: 1fr; }
+  .side { position: static; flex-direction: row; overflow-x: auto; padding-bottom: 4px; }
+  .side a { white-space: nowrap; }
+  .side .sem { display: none; }
+}
+.stat-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.stat { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+.stat .v { font-size: 1.7rem; font-weight: 700; line-height: 1.1; }
+.stat .l { font-size: .82rem; color: var(--ink-3); }
+
+.tbl-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+table.tbl { border-collapse: collapse; width: 100%; font-size: .9rem; }
+.tbl th, .tbl td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+.tbl th { background: var(--surface-2); font-weight: 600; font-size: .82rem; color: var(--ink-2); position: sticky; top: 0; }
+.tbl td.n, .tbl th.n { text-align: right; font-variant-numeric: tabular-nums; }
+.tbl tr:last-child td { border-bottom: 0; }
+.tbl tr.click { cursor: pointer; white-space: nowrap; max-width: calc(100vw - 32px); }
+.tbl tr.click:hover td { background: var(--surface-2); }
+
+.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin-bottom: 16px; overflow-x: auto; }
+.tabs button { font: inherit; background: none; border: 0; padding: 10px 14px; cursor: pointer; color: var(--ink-3); border-bottom: 2px solid transparent; white-space: nowrap; }
+.tabs button.on { color: var(--brand); border-bottom-color: var(--brand); font-weight: 600; }
+
+.q-edit { border: 1px solid var(--line); border-radius: 12px; padding: 14px; background: var(--surface); }
+.q-edit + .q-edit { margin-top: 12px; }
+.q-edit .head { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; }
+.q-edit .opt { display: flex; gap: 8px; align-items: center; margin-top: 6px; }
+.q-edit .opt input[type=radio] { width: 20px; height: 20px; accent-color: var(--ok); flex: none; }
+.q-edit .time-in { width: 110px; }
+
+.toolbar { display: flex; gap: 4px; flex-wrap: wrap; padding: 6px; border: 1px solid var(--line); border-bottom: 0; border-radius: 10px 10px 0 0; background: var(--surface-2); }
+.toolbar button { font: inherit; font-size: .85rem; border: 1px solid transparent; background: none; color: var(--ink); border-radius: 6px; padding: 4px 9px; cursor: pointer; min-width: 32px; }
+.toolbar button:hover { background: var(--surface); border-color: var(--line); }
+.editor { min-height: 320px; border: 1px solid var(--line); border-radius: 0 0 10px 10px; padding: 14px; background: var(--surface); overflow: auto; }
+
+.drop { border: 2px dashed var(--line); border-radius: 14px; padding: 26px 16px; text-align: center; background: var(--surface); }
+.drop.over { border-color: var(--brand); background: var(--brand-soft); }
+.progress { height: 8px; background: var(--surface-2); border-radius: 99px; overflow: hidden; }
+.progress > i { display: block; height: 100%; background: var(--brand); width: 0; transition: width .2s; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 640px) { .grid2 { grid-template-columns: 1fr; } }
+.slot-grid { display: grid; grid-template-columns: repeat(9, 1fr); gap: 6px; }
+.slot-grid label { border: 1px solid var(--line); border-radius: 10px; padding: 8px 4px; text-align: center; cursor: pointer; font-size: .8rem; background: var(--surface); }
+.slot-grid label b { display: block; font-size: 1rem; }
+.slot-grid input { display: none; }
+.slot-grid label.on { border-color: var(--brand); background: var(--brand-soft); color: var(--brand); }
+.slot-grid label.used { color: var(--warn); }
+@media (max-width: 560px) { .slot-grid { grid-template-columns: repeat(5, 1fr); } }
+.loading { padding: 40px; text-align: center; color: var(--ink-3); }
+.spin { display: inline-block; width: 18px; height: 18px; border: 2px solid var(--line); border-top-color: var(--brand); border-radius: 50%; animation: sp 0.8s linear infinite; vertical-align: -3px; }
+@keyframes sp { to { transform: rotate(360deg); } }
+
+/* ---------- small-screen refinements ---------- */
+.btn { white-space: nowrap; }
+.q-edit .head { flex-wrap: wrap; }
+@media (max-width: 700px) {
+  .q-overlay { position: fixed; z-index: 40; }
+  .video-box:fullscreen .q-overlay { position: absolute; }
+}
+@media (max-width: 480px) {
+  .brand-sub { display: none; }
+  .topbar .user { font-size: .78rem; max-width: 40vw; }
+  .topbar .in { padding: 10px 12px; gap: 10px; }
+  h1 { font-size: 1.35rem; }
+}
+
+/* ---------- semester menu ---------- */
+.term-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 18px; }
+.term-tabs a { padding: 8px 16px; border-radius: 99px; border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); text-decoration: none; font-weight: 500; font-size: .95rem; }
+.term-tabs a:hover { border-color: var(--brand); color: var(--brand); }
+.term-tabs a.on { background: var(--brand); border-color: var(--brand); color: var(--surface); }
+.side select { margin: 0 0 8px; min-height: 40px; font-size: .9rem; }
+@media (max-width: 820px) { .side select { width: auto; margin: 0; } }
+
+/* ---------- instant score ---------- */
+.ok-notice { background: var(--ok-soft); color: var(--ok); font-weight: 500; margin-bottom: 12px; }
+.score-card { padding: 0; overflow: hidden; }
+.sc-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; padding: 20px; background: var(--brand-soft); flex-wrap: wrap; }
+.sc-total { font-size: 3rem; font-weight: 700; line-height: 1; color: var(--brand); font-variant-numeric: tabular-nums; }
+.sc-total span { font-size: 1.3rem; color: var(--ink-3); font-weight: 500; }
+.sc-itw { text-align: right; }
+.sc-itw b { font-size: 1.8rem; line-height: 1.1; display: block; }
+.sc-row { display: grid; grid-template-columns: 1fr auto auto; grid-template-areas: "l v f" "d d d"; column-gap: 6px; padding: 14px 20px; border-top: 1px solid var(--line); align-items: baseline; }
+.sc-row > span:first-child { grid-area: l; font-weight: 600; }
+.sc-row > span.small { grid-area: d; }
+.sc-row > b { grid-area: v; font-size: 1.4rem; font-variant-numeric: tabular-nums; }
+.sc-row > span:last-child { grid-area: f; }
+.linkbtn { font: inherit; font-size: .85rem; background: none; border: 0; color: var(--brand); cursor: pointer; padding: 2px 0; text-decoration: underline; text-underline-offset: 3px; }
+.linkbtn:disabled { opacity: .5; }
+/* ช่องติ๊กกับข้อความยาว ให้อยู่บรรทัดเดียวกัน */
+label.row { flex-wrap: nowrap; align-items: flex-start; }
+label.row > input[type=checkbox] { margin-top: 5px; flex: none; width: 18px; height: 18px; accent-color: var(--brand); }
+label.row > span { flex: 1; min-width: 0; }
+
+/* ---------- เต็มจอ (ใช้ได้ทั้ง iPhone และ Android) ---------- */
+.video-box .fs-exit { display: none; }
+.video-box.pseudo-fs { position: fixed; inset: 0; z-index: 200; width: 100vw; height: 100vh; height: 100dvh; max-width: none; aspect-ratio: auto; border-radius: 0; background: #000; }
+.video-box.pseudo-fs .q-overlay { position: absolute; z-index: 5; }
+.video-box.pseudo-fs .fs-exit { display: block; position: absolute; top: calc(env(safe-area-inset-top, 0px) + 8px); right: calc(env(safe-area-inset-right, 0px) + 8px); z-index: 6;
+  font: inherit; font-size: .85rem; background: rgba(0,0,0,.55); color: #fff; border: 1px solid rgba(255,255,255,.4); border-radius: 99px; padding: 6px 12px; cursor: pointer; white-space: nowrap; max-width: calc(100vw - 32px); }
+body.no-scroll { overflow: hidden; }
+/* ---------- นับเวลาทำแบบทดสอบ ---------- */
+.quiz-timer { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 8px); z-index: 20; display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  margin: -4px -4px 14px; padding: 10px 14px; border-radius: 12px; background: var(--brand); color: var(--surface); box-shadow: var(--shadow); }
+.quiz-timer b { font-size: 1.5rem; font-variant-numeric: tabular-nums; letter-spacing: .02em; }
+.quiz-timer.warn { background: var(--bad); color: #fff; animation: qt-pulse 1s ease-in-out infinite; }
+@keyframes qt-pulse { 50% { opacity: .82; } }
+@media (prefers-reduced-motion: reduce) { .quiz-timer.warn { animation: none; } }
+
+/* ---- ตราสัญลักษณ์ (แทนรูปหมวก) ---- */
+.logo { background: none; border-radius: 50%; }
+.logo img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.login-hero .big-logo { background: none; border-radius: 50%; }
+.login-hero .big-logo img { width: 100%; height: 100%; object-fit: contain; display: block; }
+
+/* ---- ปุ่มดวงตา แสดง/ซ่อนรหัสผ่าน ---- */
+.pw-wrap input { padding-right: 46px; }
+.pw-wrap .eye { display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border-radius: 8px; color: var(--ink-3); }
+.pw-wrap .eye:hover { color: var(--brand); background: var(--surface-2); }
+.pw-wrap .eye:focus-visible { outline: 2px solid var(--brand); outline-offset: 1px; }
+.pw-wrap .eye svg { width: 20px; height: 20px; }
+
+/* ---- ป้ายประเภทวิชา บังคับ / เลือก ---- */
+.type-tag { display: inline-block; font-size: .72rem; line-height: 1.5; padding: 0 8px; border-radius: 99px; margin-right: 6px; font-weight: 600; letter-spacing: 0; white-space: nowrap; vertical-align: 1px; }
+.type-tag.core { background: var(--brand-soft); color: var(--brand); }
+.type-tag.elective { background: var(--accent-soft); color: var(--warn); }
+
+/* ---- วิชาเลือก: 4 ขั้น (วิดีโอ ใบความรู้ กลางภาค ปลายภาค) ---- */
+.steps.four { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 720px) { .steps.four { grid-template-columns: repeat(2, 1fr); } }
+
+/* ---- ป้องกันระหว่างทำข้อสอบ ---- */
+body.exam-guard { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.exam-wm { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 2; border-radius: inherit; }
+.exam-wm > div { position: absolute; left: -50%; top: -50%; width: 200%; height: 200%; transform: rotate(-24deg);
+  color: color-mix(in srgb, var(--bp) 7%, transparent); font-size: .95rem; font-weight: 600; line-height: 3.2; word-spacing: 1.2em; text-align: center; overflow: hidden; }
+:root[data-theme="dark"] .exam-wm > div { color: rgba(255, 255, 255, .06); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .exam-wm > div { color: rgba(255, 255, 255, .06); } }
+.exam-shield { position: fixed; inset: 0; z-index: 1000; background: #000; color: #fff; display: none; place-items: center; text-align: center; padding: 24px; }
+.exam-shield.on { display: grid; }
+.exam-shield p { color: #ddd; margin: 8px 0; }
+.exam-shield .btn { margin-top: 10px; }
+/* สั่งพิมพ์ระหว่างทำข้อสอบ = หน้าว่าง */
+@media print { body.exam-guard * { visibility: hidden !important; } body.exam-guard { background: #fff !important; } }
+
+/* หัวข้อกลุ่มรายวิชา (วิชาบังคับ / วิชาเลือก) */
+.course-grid .grid-head { grid-column: 1 / -1; font-size: 1rem; font-weight: 600; margin: 8px 0 -4px; display: flex; align-items: center; gap: 4px; color: var(--ink-2); }
+.course-grid .grid-head:first-child { margin-top: 0; }
+.course-grid .grid-head .type-tag { font-size: .85rem; padding: 2px 12px; }
+
+/* ---- ใบความรู้แบบแบ่งหน้า ---- */
+.art-pager { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); }
+.art-pager .btn { min-width: 116px; }
+.art-dots { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; justify-content: center; }
+.art-dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--line); display: inline-block; }
+.art-dots i.done { background: var(--brand-soft); outline: 1px solid var(--brand); }
+.art-dots i.on { background: var(--brand); width: 20px; border-radius: 99px; }
+.art-dots b { font-weight: 500; font-size: .85rem; color: var(--ink-2); margin-left: 6px; white-space: nowrap; }
+@media (max-width: 480px) { .art-pager .btn { min-width: 0; padding-left: 12px; padding-right: 12px; } .art-dots i { display: none; } .art-dots b { margin: 0; } }
+.article hr.page-break { display: none; }
+.editor hr.page-break { display: block; border: 0; border-top: 2px dashed var(--accent); margin: 22px 0; overflow: visible; height: 0; position: relative; }
+.editor hr.page-break::after { content: "ขึ้นหน้าใหม่"; position: absolute; left: 50%; top: -11px; transform: translateX(-50%); background: var(--surface); color: var(--warn); font-size: .75rem; padding: 0 8px; font-family: var(--font); }
+
+/* จำนวนครั้งที่ออกจากหน้าข้อสอบ (บนจอดำ) */
+.exam-shield #shcnt { color: #ff5c5c; font-weight: 700; font-size: 1rem; }
+/* ปลายภาคยังไม่เปิด / ปิดแล้ว */
+.step.locked .s { color: var(--ink-3); }
+.final-closed { background: var(--surface-2); }
+
+/* ตัวเลือกวันที่-เวลา (พ.ศ.) ช่วงเวลาสอบปลายภาค */
+.dt-pick { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.dt-pick select { width: auto; min-width: 0; padding-right: 26px; }
+.fw-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.fw-row .fw-l { width: 64px; font-weight: 600; }
+
+/* เนื้อหาหน้าผู้ดูแลไม่ล้นจอ (ตารางกว้างเลื่อนในกรอบตัวเอง) */
+.admin-layout > main { min-width: 0; }
+.tbl-wrap { max-width: 100%; overflow-x: auto; }
+
+/* ปุ่มเลือกแบบกลุ่ม (หน้า กำหนดเวลาสอบ) */
+.seg { display: flex; flex-wrap: wrap; gap: 6px; }
+.seg button { font: inherit; padding: 8px 14px; border-radius: 99px; border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); cursor: pointer; white-space: nowrap; max-width: calc(100vw - 32px); }
+.seg button:not(.on):hover:not(:disabled) { border-color: var(--brand); color: var(--brand); }
+.seg button.on:hover { color: #fff; filter: brightness(1.1); }
+.seg button.on { background: var(--brand); border-color: var(--brand); color: #fff; }
+.seg button.on .muted { color: rgba(255,255,255,.8); }
+.seg button:disabled { opacity: .45; cursor: not-allowed; }
+.sched-form { position: sticky; bottom: 0; z-index: 5; box-shadow: 0 -6px 20px rgba(0,0,0,.08); }
+
+/* หัวตารางค้างอยู่ด้านบนเวลาเลื่อนข้อมูล (ตารางเลื่อนในกรอบของตัวเอง) */
+.tbl-wrap { max-height: calc(100vh - 110px); max-height: calc(100dvh - 110px); overflow: auto; }
+.tbl th { z-index: 3; box-shadow: inset 0 -1px 0 var(--line); }
+.tbl-wrap.sched-tbl { max-height: calc(100vh - 340px); max-height: calc(100dvh - 340px); min-height: 220px; }
+
+/* ปุ่มกลับห้องเรียน (หน้ารายวิชาของนักศึกษา) */
+.back-btn { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 14px; padding: 10px 18px 10px 12px; border-radius: 14px;
+  background: var(--brand); color: #fff; text-decoration: none; font-weight: 600; font-size: 1.05rem; line-height: 1.25; box-shadow: 0 2px 8px rgba(0,0,0,.12); }
+.back-btn:hover { filter: brightness(1.08); }
+.back-btn:active { transform: translateY(1px); }
+.back-btn .arr { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: rgba(255,255,255,.18); font-size: 1.25rem; }
+.back-btn small { display: block; font-weight: 400; font-size: .8rem; opacity: .85; }
+:root[data-theme="dark"] .back-btn { color: color-mix(in srgb, var(--bp) 44%, #000); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .back-btn { color: color-mix(in srgb, var(--bp) 44%, #000); } }
+
+/* ---- ข้อมูลนักศึกษา: คุณสมบัติการจบ · ผลการเรียน ---- */
+.grad-list { display: grid; gap: 8px; }
+.grad-row { display: grid; grid-template-columns: 30px minmax(150px, 220px) 1fr; align-items: center; gap: 4px 10px; padding: 10px 12px; border-radius: 10px; background: var(--surface-2); }
+.grad-row .gi { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; color: #fff; background: var(--bad); }
+.grad-row.ok .gi { background: var(--ok); }
+.grad-row .gl { font-weight: 600; }
+.grad-row .gbar { grid-column: 2 / -1; height: 6px; border-radius: 99px; background: var(--line); overflow: hidden; }
+.grad-row .gbar i { display: block; height: 100%; background: var(--warn); border-radius: 99px; }
+.grad-row.ok .gbar i { background: var(--ok); }
+@media (max-width: 560px) { .grad-row { grid-template-columns: 30px 1fr; } .grad-row .gv { grid-column: 2; } }
+.sem-block { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin-top: 10px; }
+.sem-block > summary { cursor: pointer; padding: 2px 0; }
+.sem-block[open] > summary { margin-bottom: 10px; }
+.grade { display: inline-block; min-width: 38px; text-align: center; padding: 1px 8px; border-radius: 99px; font-weight: 600; background: var(--surface-2); }
+.grade.g-pass { background: var(--ok-soft); color: var(--ok); }
+.grade.g-fail, .grade.g-absent, .grade.g-noright { background: var(--bad-soft); color: var(--bad); }
+
+/* ---- ปกรายวิชา (แบบปกหนังสือ) · ขนาดการ์ดเท่าเดิม ---- */
+.course-card.has-cover { flex-direction: row; align-items: stretch; gap: 14px; padding: 12px 16px 12px 12px; }
+.course-card.has-cover::before { display: none; }
+.course-card .cc-body { display: flex; flex-direction: column; gap: 10px; min-width: 0; flex: 1; }
+.cc-cover { display: block; position: relative; flex: 0 0 auto; width: 96px; aspect-ratio: 3 / 4; align-self: center; border-radius: 4px 8px 8px 4px; overflow: hidden;
+  box-shadow: 0 1px 2px rgba(0,0,0,.18), 4px 6px 12px rgba(0,0,0,.18); transition: transform .2s; }
+.course-card:hover .cc-cover { transform: translateY(-2px) rotate(-1.5deg); }
+.cc-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cc-cover .spine { position: absolute; inset: 0 auto 0 0; width: 9px; z-index: 2;
+  background: linear-gradient(90deg, rgba(0,0,0,.35), rgba(0,0,0,.08) 70%, rgba(255,255,255,.25));
+  -webkit-mask: repeating-linear-gradient(180deg, #000 0 6px, rgba(0,0,0,.65) 6px 8px); mask: repeating-linear-gradient(180deg, #000 0 6px, rgba(0,0,0,.65) 6px 8px); }
+.cc-cover.auto { display: flex; flex-direction: column; padding: 8px 7px 7px 15px; color: #fff;
+  background: radial-gradient(120% 80% at 100% 0%, color-mix(in srgb, var(--c2) 70%, transparent), transparent 60%),
+    linear-gradient(160deg, var(--c1), color-mix(in srgb, var(--c1) 70%, #000)); }
+.cc-cover.auto::after { content: ""; position: absolute; right: -18px; bottom: -18px; width: 70px; height: 70px; border-radius: 50%;
+  border: 10px solid rgba(255,255,255,.12); box-shadow: 0 0 0 10px rgba(255,255,255,.06); }
+.cc-cover .cc-area { font-size: .55rem; font-weight: 600; letter-spacing: .02em; opacity: .85; line-height: 1.2; }
+.cc-cover .cc-title { margin-top: 6px; font-size: .78rem; font-weight: 700; line-height: 1.25; text-shadow: 0 1px 2px rgba(0,0,0,.3);
+  display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; word-break: break-word; }
+.cc-cover .cc-code { margin-top: auto; font-size: .6rem; opacity: .9; position: relative; z-index: 1; }
+.course-card.empty .cc-cover { filter: saturate(.55); opacity: .9; }
+@media (max-width: 480px) { .cc-cover { width: 84px; } .course-card.has-cover { gap: 12px; } }
+/* ปกในหน้าแก้ไขบทเรียน */
+.ed-head { display: flex; gap: 14px; align-items: flex-start; }
+.ed-cover { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.ed-cover .cc-cover { width: 84px; }
+.ed-cover-btns { display: flex; flex-direction: column; gap: 4px; }
+.ed-cover-btns .btn { padding: 4px 8px; font-size: .75rem; }
+
+/* ---- ขั้นตอนบทเรียน: พื้นหลังไล่เฉดเขียวพาสเทล ---- */
+.step { --g1: color-mix(in srgb, var(--bp) 6%, #fff); --g2: color-mix(in srgb, var(--bp) 16%, #fff); position: relative; overflow: hidden;
+  background: linear-gradient(135deg, var(--g1) 0%, var(--g2) 100%); border-color: color-mix(in srgb, var(--bp) 22%, #fff);
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--bp) 8%, transparent); transition: transform .15s, box-shadow .15s, border-color .15s; }
+.step::after { content: ""; position: absolute; right: -22px; top: -22px; width: 74px; height: 74px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,255,255,.75), rgba(255,255,255,0) 70%); pointer-events: none; }
+.step[data-tab="video"] { --g1: color-mix(in srgb, var(--bp) 5%, #fff); --g2: color-mix(in srgb, var(--bp) 19%, #fff); }
+.step[data-tab="article"] { --g1: color-mix(in srgb, var(--bp) 6%, #fff); --g2: color-mix(in srgb, var(--bp) 19%, #fff); }
+.step[data-tab="quiz"] { --g1: color-mix(in srgb, var(--bp) 6%, #fff); --g2: color-mix(in srgb, var(--bp) 19%, #fff); }
+.step[data-tab="final"] { --g1: color-mix(in srgb, var(--bp) 7%, #fff); --g2: color-mix(in srgb, var(--bp) 23%, #fff); }
+.step:hover:not(.locked) { transform: translateY(-2px); box-shadow: 0 6px 16px color-mix(in srgb, var(--bp) 15%, transparent); border-color: color-mix(in srgb, var(--bp) 37%, #fff); }
+.step .n { background: rgba(255,255,255,.85); color: var(--brand); font-weight: 700; box-shadow: 0 1px 3px color-mix(in srgb, var(--bp) 15%, transparent); }
+.step .t { color: color-mix(in srgb, var(--bp) 79%, #000); }
+.step .s { color: color-mix(in srgb, var(--bp) 81%, #fff); }
+.step.active { border-color: var(--brand); box-shadow: 0 0 0 3px color-mix(in srgb, color-mix(in srgb, var(--bp) 92%, #fff) 18%, transparent), 0 6px 16px color-mix(in srgb, var(--bp) 15%, transparent); }
+.step.active .n { background: var(--brand); color: #fff; }
+.step.done { --g1: color-mix(in srgb, var(--bp) 12%, #fff); --g2: color-mix(in srgb, var(--bp) 28%, #fff); }
+.step.done .n { background: var(--ok); color: #fff; }
+.step.locked { --g1: #f3f5f3; --g2: #e6ebe7; border-color: var(--line); box-shadow: none; opacity: .7; cursor: not-allowed; }
+.step.locked .t, .step.locked .s { color: var(--ink-3); }
+.step.locked .n { color: var(--ink-3); box-shadow: none; }
+:root[data-theme="dark"] .step { --g1: color-mix(in srgb, var(--bp) 57%, #000); --g2: color-mix(in srgb, var(--bp) 78%, #000); border-color: color-mix(in srgb, var(--bp) 97%, #fff); }
+:root[data-theme="dark"] .step .t { color: color-mix(in srgb, var(--bp) 14%, #fff); } :root[data-theme="dark"] .step .s { color: color-mix(in srgb, var(--bp) 40%, #fff); }
+:root[data-theme="dark"] .step.locked { --g1: #1c211f; --g2: #232a27; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .step { --g1: color-mix(in srgb, var(--bp) 57%, #000); --g2: color-mix(in srgb, var(--bp) 78%, #000); border-color: color-mix(in srgb, var(--bp) 97%, #fff); }
+  :root:not([data-theme="light"]) .step .t { color: color-mix(in srgb, var(--bp) 14%, #fff); } :root:not([data-theme="light"]) .step .s { color: color-mix(in srgb, var(--bp) 40%, #fff); }
+  :root:not([data-theme="light"]) .step.locked { --g1: #1c211f; --g2: #232a27; }
+}
+
+/* ขั้นตอนบทเรียน: แต่ละกรอบไล่เฉดเขียวพาสเทลของตัวเอง (เห็นการไล่สีชัด) — คงสีเดิมแม้ทำเสร็จแล้ว */
+.step { background: linear-gradient(120deg, var(--g1) 0%, var(--g2) 55%, var(--g3, var(--g2)) 100%); }
+.step[data-tab="video"]   { --g1: color-mix(in srgb, var(--bp) 4%, #fff); --g2: color-mix(in srgb, var(--bp) 20%, #fff); --g3: color-mix(in srgb, var(--bp) 35%, #fff); }   /* เขียวมินต์ */
+.step[data-tab="article"] { --g1: color-mix(in srgb, var(--bp) 4%, #fff); --g2: color-mix(in srgb, var(--bp) 21%, #fff); --g3: color-mix(in srgb, var(--bp) 38%, #fff); }   /* เขียวอมฟ้า */
+.step[data-tab="quiz"]    { --g1: #f6ffec; --g2: color-mix(in srgb, var(--bp) 21%, #fff); --g3: color-mix(in srgb, var(--bp) 38%, #fff); }   /* เขียวอ่อนอมเหลือง */
+.step[data-tab="final"]   { --g1: color-mix(in srgb, var(--bp) 6%, #fff); --g2: color-mix(in srgb, var(--bp) 24%, #fff); --g3: color-mix(in srgb, var(--bp) 43%, #fff); }   /* เขียวใบไม้ */
+.step.done { --g1: initial; }
+.step.done[data-tab="video"]   { --g1: color-mix(in srgb, var(--bp) 9%, #fff); --g2: color-mix(in srgb, var(--bp) 28%, #fff); --g3: color-mix(in srgb, var(--bp) 46%, #fff); }
+.step.done[data-tab="article"] { --g1: color-mix(in srgb, var(--bp) 9%, #fff); --g2: color-mix(in srgb, var(--bp) 29%, #fff); --g3: color-mix(in srgb, var(--bp) 48%, #fff); }
+.step.done[data-tab="quiz"]    { --g1: #edfbdd; --g2: color-mix(in srgb, var(--bp) 31%, #fff); --g3: color-mix(in srgb, var(--bp) 50%, #fff); }
+.step.done[data-tab="final"]   { --g1: color-mix(in srgb, var(--bp) 11%, #fff); --g2: color-mix(in srgb, var(--bp) 34%, #fff); --g3: color-mix(in srgb, var(--bp) 55%, #fff); }
+.step.locked[data-tab] { --g1: #f6f7f6; --g2: #eceeec; --g3: #e2e5e2; }
+:root[data-theme="dark"] .step[data-tab] { --g1: color-mix(in srgb, var(--bp) 54%, #000); --g2: color-mix(in srgb, var(--bp) 78%, #000); --g3: color-mix(in srgb, var(--bp) 97%, #fff); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .step[data-tab] { --g1: color-mix(in srgb, var(--bp) 54%, #000); --g2: color-mix(in srgb, var(--bp) 78%, #000); --g3: color-mix(in srgb, var(--bp) 97%, #fff); } }
+/* ครูประจำกลุ่ม (หน้าห้องเรียนของฉัน) — ขนาดเท่าบรรทัดระดับชั้น สีเข้ม */
+.adv-line { color: var(--ink); font-weight: 600; margin-top: 2px; }
+.adv-line:empty { display: none; }
+/* หน้าครูผู้สอน: ปุ่มจัดการอยู่ใต้ข้อมูลของครูแต่ละคน */
+.tbl tr.tr-main td { border-bottom: 0; padding-bottom: 4px; padding-top: 12px; }
+.tbl tr.tr-act td { padding-top: 2px; padding-bottom: 12px; }
+.tbl tr.tr-act .row { gap: 6px; flex-wrap: wrap; }
+
+/* ---- หน้าครูผู้สอน: ตารางกระชับ · สลับสีแถวม่วงพาสเทล/ขาว · ปุ่มสีพาสเทล ---- */
+.tbl-teachers { width: 100%; }
+.tbl-teachers th, .tbl-teachers td { white-space: normal; padding-left: 8px; padding-right: 8px; vertical-align: top; }
+.tbl-teachers td:nth-child(2) { white-space: nowrap; }
+.tbl-teachers td:nth-child(3) { font-size: .85rem; white-space: nowrap; }
+.tbl-teachers td:nth-child(4) .chip { margin: 0 2px 4px 0; }
+.tbl-teachers tr.tr-act td { padding-top: 0; }
+.tbl-teachers tr.alt td { background: color-mix(in srgb, var(--bp) 8%, #fff); }
+.tbl-teachers tbody tr:not(.alt) td { background: var(--surface); }
+:root[data-theme="dark"] .tbl-teachers tr.alt td { background: color-mix(in srgb, var(--bp) 55%, #000); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tbl-teachers tr.alt td { background: color-mix(in srgb, var(--bp) 55%, #000); } }
+.tr-act .btn { border-color: transparent; font-weight: 500; }
+.tr-act [data-rs] { background: #e3effd; color: #1e4f8a; }
+.tr-act [data-ed] { background: color-mix(in srgb, var(--bp) 11%, #fff); color: var(--bp); }
+.tr-act [data-tg] { background: #fdf0dc; color: #8a5a12; }
+.tr-act [data-rm] { background: #fde4e6; color: #a8323e; }
+.tr-act [data-rs]:hover { background: #cfe2fb; } .tr-act [data-ed]:hover { background: color-mix(in srgb, var(--bp) 19%, #fff); }
+.tr-act [data-tg]:hover { background: #fbe3bd; } .tr-act [data-rm]:hover { background: #fbd0d5; }
+.tbl-teachers tr.tr-main td:nth-child(1) { white-space: nowrap; }
+/* ปุ่มจัดการครู: เส้นขอบสีเหลืองทอง */
+.tr-act .btn { border: 1.5px solid var(--gp); }
+.tr-act .btn:hover { border-color: color-mix(in srgb, var(--gp) 83%, #000); }
+
+/* ---- หน้าครู/ผู้ดูแล: กล่องสถิติไล่เฉดเขียวพาสเทล + ขอบเหลืองอร่าม ---- */
+.admin-layout .stat { background: linear-gradient(120deg, color-mix(in srgb, var(--bp) 6%, #fff) 0%, color-mix(in srgb, var(--bp) 20%, #fff) 55%, color-mix(in srgb, var(--bp) 38%, #fff) 100%); border: 2px solid var(--gp);
+  box-shadow: 0 3px 10px color-mix(in srgb, var(--bp) 10%, transparent); }
+.admin-layout .stat .v { color: color-mix(in srgb, var(--bp) 75%, #000); }
+.admin-layout .stat .l { color: color-mix(in srgb, var(--bp) 93%, #fff); font-weight: 500; }
+:root[data-theme="dark"] .admin-layout .stat { background: linear-gradient(120deg, color-mix(in srgb, var(--bp) 57%, #000), color-mix(in srgb, var(--bp) 78%, #000) 55%, color-mix(in srgb, var(--bp) 96%, #fff)); }
+:root[data-theme="dark"] .admin-layout .stat .v { color: color-mix(in srgb, var(--bp) 10%, #fff); } :root[data-theme="dark"] .admin-layout .stat .l { color: color-mix(in srgb, var(--bp) 34%, #fff); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .admin-layout .stat { background: linear-gradient(120deg, color-mix(in srgb, var(--bp) 57%, #000), color-mix(in srgb, var(--bp) 78%, #000) 55%, color-mix(in srgb, var(--bp) 96%, #fff)); }
+  :root:not([data-theme="light"]) .admin-layout .stat .v { color: color-mix(in srgb, var(--bp) 10%, #fff); } :root:not([data-theme="light"]) .admin-layout .stat .l { color: color-mix(in srgb, var(--bp) 34%, #fff); } }
+/* ปุ่มบนแถบด้านบน: ขอบเหลืองอร่าม */
+.topbar .btn.ghost { border: 1.5px solid var(--gp); }
+.topbar .btn.ghost:hover { background: color-mix(in srgb, var(--gp) 15%, transparent); }
+/* ปุ่มกลับ (รายวิชาทั้งหมด / ผลคะแนนทุกวิชา): พื้นเขียว ขอบเหลืองทอง ตัวหนังสือขาว · แนวเดียวกับช่องเลือกภาคเรียน */
+.admin-layout main > .crumb, .admin-layout .crumb { margin: 0 0 12px; }
+.back-pill { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 16px; border-radius: 10px; background: var(--brand); color: #fff !important;
+  border: 2px solid var(--gp); font-weight: 600; font-size: .95rem; text-decoration: none; box-shadow: 0 2px 6px rgba(0,0,0,.12); }
+.back-pill:hover { filter: brightness(1.1); }
+/* กล่องสถิติ: แต่ละกล่องเฉดเขียวพาสเทลต่างกัน (อ่อน → กลาง → เข้ม) */
+.admin-layout .stat-row .stat:nth-child(4n+1) { background: linear-gradient(120deg, color-mix(in srgb, var(--bp) 4%, #fff) 0%, color-mix(in srgb, var(--bp) 14%, #fff) 55%, color-mix(in srgb, var(--bp) 28%, #fff) 100%); }
+.admin-layout .stat-row .stat:nth-child(4n+2) { background: linear-gradient(120deg, color-mix(in srgb, var(--bp) 9%, #fff) 0%, color-mix(in srgb, var(--bp) 24%, #fff) 55%, color-mix(in srgb, var(--bp) 41%, #fff) 100%); }
+.admin-layout .stat-row .stat:nth-child(4n+3) { background: linear-gradient(120deg, color-mix(in srgb, var(--bp) 15%, #fff) 0%, color-mix(in srgb, var(--bp) 33%, #fff) 55%, color-mix(in srgb, var(--bp) 53%, #fff) 100%); }
+.admin-layout .stat-row .stat:nth-child(4n+4) { background: linear-gradient(120deg, color-mix(in srgb, var(--bp) 22%, #fff) 0%, color-mix(in srgb, var(--bp) 42%, #fff) 55%, color-mix(in srgb, var(--bp) 63%, #fff) 100%); }
+.admin-layout .stat-row .stat:nth-child(4n+3) .l, .admin-layout .stat-row .stat:nth-child(4n+4) .l { color: color-mix(in srgb, var(--bp) 92%, #000); }
+:root[data-theme="dark"] .admin-layout .stat-row .stat { background: linear-gradient(120deg, color-mix(in srgb, var(--bp) 57%, #000), color-mix(in srgb, var(--bp) 78%, #000) 55%, color-mix(in srgb, var(--bp) 96%, #fff)); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .admin-layout .stat-row .stat { background: linear-gradient(120deg, color-mix(in srgb, var(--bp) 57%, #000), color-mix(in srgb, var(--bp) 78%, #000) 55%, color-mix(in srgb, var(--bp) 96%, #fff)); } }
+/* กล่องสถิติ: ตัวหนังสือสีดำเข้ม */
+.admin-layout .stat .v, .admin-layout .stat .l, .admin-layout .stat-row .stat .l { color: #111 !important; }
+.admin-layout .stat .v span, .admin-layout .stat .v .muted { color: #333 !important; }
+:root[data-theme="dark"] .admin-layout .stat .v, :root[data-theme="dark"] .admin-layout .stat .l { color: #f2f2f2 !important; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .admin-layout .stat .v, :root:not([data-theme="light"]) .admin-layout .stat .l { color: #f2f2f2 !important; } }
+
+/* แถบแจ้งมีเวอร์ชันใหม่ */
+.update-bar { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 900; border: 2px solid var(--gp); background: var(--brand); color: #fff;
+  font: inherit; font-weight: 600; padding: 10px 20px; border-radius: 99px; box-shadow: 0 6px 20px rgba(0,0,0,.25); cursor: pointer; white-space: nowrap; max-width: calc(100vw - 32px); }
+
+/* ---------- โทรศัพท์: หัวเว็บ 2 แถว และเมนูครบทุกปุ่ม ---------- */
+@media (max-width: 700px) {
+  .topbar .in { flex-wrap: wrap; row-gap: 8px; }
+  .topbar .in > div:nth-child(2) { flex: 1 1 0; min-width: 0; }
+  .topbar .brand-name { font-size: .95rem; }
+  .topbar .spacer { display: none; }
+  .topbar .user { flex: 1 1 100%; max-width: none; text-align: left; order: 5; display: flex; gap: 6px; flex-wrap: wrap; }
+  .topbar .in > .btn { order: 6; }
+  .side { flex-direction: row; flex-wrap: wrap; overflow: visible; gap: 6px; }
+  .side select { flex: 1 1 100%; width: 100%; margin: 0 0 4px; }
+  .side a { flex: 1 1 calc(50% - 6px); padding: 9px 10px; font-size: .9rem; border: 1px solid var(--gp); background: var(--surface); justify-content: flex-start; white-space: normal; line-height: 1.3; }
+  .side a.on { background: var(--brand-soft); }
+}
+
+/* ---------- จอสัมผัส (โทรศัพท์/แท็บเล็ต): ไม่ให้การ์ดขยับเมื่อนิ้วแตะหรือเลื่อนผ่าน ลดอาการกระตุก ---------- */
+@media (hover: none) {
+  .course-card, .step, .cc-cover, .btn { transition: none !important; }
+  .course-card:hover, .step:hover:not(.locked), .course-card:hover .cc-cover { transform: none !important; }
+  .step:hover:not(.locked) { box-shadow: 0 2px 8px color-mix(in srgb, var(--bp) 8%, transparent); }
+}
+html { -webkit-text-size-adjust: 100%; }
+a, button, .course-card, .step { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.course-card, .stat { contain: layout paint; }
+
+/* ที่อยู่ / เบอร์โทร (หน้าข้อมูลนักศึกษา · ผู้ดูแล) */
+.contact-box { margin-top: 8px; padding: 10px 14px; border: 1px solid var(--gp); border-radius: 12px; background: color-mix(in srgb, var(--bp) 4%, #fff); display: grid; gap: 4px; font-size: .95rem; }
+.contact-box .ck { display: inline-block; min-width: 72px; font-weight: 600; color: var(--brand); }
+.contact-box a { color: var(--brand); font-weight: 600; }
+
+/* =================== หน้าผู้เรียนแบบพรีเมียม (ภาพประกอบ · แถบต้อนรับ · หัวรายวิชา) =================== */
+.ill { display: block; width: 100%; height: auto; }
+/* เข้าสู่ระบบ: ภาพใหญ่ซ้าย ฟอร์มขวา (โทรศัพท์: ภาพบน ฟอร์มล่าง) */
+.prem-login { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); max-width: 1120px; width: 100%; margin: 0 auto; padding: 28px 20px; gap: 28px; align-items: center; }
+.pl-hero { position: relative; border-radius: 28px; overflow: hidden; background: color-mix(in srgb, var(--bp) 62%, #000); color: #fff; border: 2px solid var(--gp); box-shadow: 0 24px 60px -24px color-mix(in srgb, color-mix(in srgb, var(--bp) 62%, #000) 55%, transparent); }
+.pl-hero .ill { aspect-ratio: 4 / 3; }
+.pl-copy { position: absolute; left: 0; right: 0; bottom: 0; padding: 70px 26px 22px; background: linear-gradient(to top, color-mix(in srgb, color-mix(in srgb, var(--bp) 37%, #000) 94%, transparent) 30%, color-mix(in srgb, color-mix(in srgb, var(--bp) 37%, #000) 0%, transparent)); }
+.pl-copy h2 { margin: 0 0 2px; font-size: clamp(1.5rem, 2.6vw, 2.1rem); line-height: 1.15; color: color-mix(in srgb, var(--gp) 57%, #fff); }
+.pl-copy p { margin: 0 0 12px; opacity: .9; }
+.pl-feat { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: .95rem; }
+.pl-feat li { display: flex; align-items: center; gap: 10px; }
+.pl-feat .fi { flex: none; width: 30px; height: 30px; border-radius: 9px; background: color-mix(in srgb, color-mix(in srgb, var(--gp) 57%, #fff) 16%, transparent); color: color-mix(in srgb, var(--gp) 57%, #fff); display: grid; place-items: center; }
+.pl-feat .fi svg { width: 18px; height: 18px; }
+.prem-login .login-shell { padding: 0; }
+.prem-login .login-card { max-width: 440px; margin: 0 auto; }
+.prem-login form.card { border: 2px solid var(--gp); border-radius: 22px; padding: 24px; box-shadow: 0 18px 44px -22px color-mix(in srgb, var(--bp) 45%, transparent); }
+.prem-login .login-hero h1 { margin: 4px 0 2px; color: var(--brand); }
+.prem-login .btn.primary { background: linear-gradient(135deg, color-mix(in srgb, var(--bp) 93%, #fff), color-mix(in srgb, var(--bp) 77%, #000)); border: 2px solid var(--gp); min-height: 50px; font-size: 1.05rem; border-radius: 14px; }
+@media (max-width: 860px) {
+  .prem-login { grid-template-columns: minmax(0, 1fr); padding: 16px; gap: 18px; }
+  .pl-hero .ill { aspect-ratio: 16 / 10; }
+  .pl-copy { position: static; padding: 14px 18px 18px; background: color-mix(in srgb, var(--bp) 48%, #000); }
+  .pl-feat { font-size: .9rem; }
+}
+
+/* ห้องเรียน: แถบต้อนรับ */
+.welcome { position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 280px); gap: 16px; align-items: center;
+  padding: 24px 26px; margin: 4px 0 22px; border-radius: 24px; color: #fff; border: 2px solid var(--gp);
+  background: radial-gradient(circle at 85% 20%, color-mix(in srgb, color-mix(in srgb, var(--gp) 77%, #fff) 28%, transparent), transparent 40%), linear-gradient(135deg, color-mix(in srgb, var(--bp) 93%, #fff) 0%, color-mix(in srgb, var(--bp) 92%, #000) 55%, color-mix(in srgb, var(--bp) 61%, #000) 100%);
+  box-shadow: 0 22px 50px -26px color-mix(in srgb, color-mix(in srgb, var(--bp) 61%, #000) 70%, transparent); }
+.welcome::before { content: ""; position: absolute; inset: auto -40px -60px auto; width: 220px; height: 220px; border-radius: 50%; background: rgba(255, 255, 255, .05); }
+.wl-hi { font-size: .95rem; color: color-mix(in srgb, var(--gp) 57%, #fff); font-weight: 600; }
+.welcome h1 { margin: 2px 0 4px; font-size: clamp(1.45rem, 3vw, 2rem); line-height: 1.15; color: #fff; }
+.wl-sub { opacity: .9; font-size: .95rem; }
+.welcome .adv-line { color: #fff; font-weight: 600; font-size: .95rem; opacity: .95; }
+.wl-stats { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 16px; }
+.ring { --p: 0; width: 86px; height: 86px; border-radius: 50%; display: grid; place-content: center; text-align: center; flex: none;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--bp) 87%, #000) 79%, transparent 80% 100%), conic-gradient(color-mix(in srgb, var(--gp) 77%, #fff) calc(var(--p) * 1%), rgba(255, 255, 255, .18) 0); }
+.ring b { font-size: 1.25rem; line-height: 1; } .ring span { font-size: .68rem; opacity: .85; }
+.wl-num { min-width: 86px; padding: 10px 14px; border-radius: 16px; background: rgba(255, 255, 255, .12); border: 1px solid color-mix(in srgb, color-mix(in srgb, var(--gp) 57%, #fff) 45%, transparent); text-align: center; }
+.wl-num b { display: block; font-size: 1.5rem; line-height: 1.1; color: color-mix(in srgb, var(--gp) 57%, #fff); } .wl-num span { font-size: .8rem; opacity: .9; }
+.wl-art { position: relative; z-index: 1; }
+.sec-title { font-size: 1.25rem; margin: 0 0 10px; color: var(--brand); display: flex; align-items: center; gap: 10px; }
+.sec-title::after { content: ""; flex: 1; height: 2px; background: linear-gradient(90deg, var(--gp), transparent); border-radius: 2px; }
+@media (max-width: 700px) {
+  .welcome { grid-template-columns: minmax(0, 1fr); padding: 18px; border-radius: 20px; }
+  .wl-art { position: absolute; right: -14px; top: 6px; width: 150px; opacity: .35; pointer-events: none; }
+  .wl-stats { gap: 8px; } .ring { width: 74px; height: 74px; } .wl-num { min-width: 0; flex: 1 1 0; padding: 8px 6px; } .wl-num b { font-size: 1.25rem; }
+}
+
+/* การ์ดรายวิชาแบบพรีเมียม */
+.course-grid .course-card.has-cover { border-radius: 18px; border-color: #e4dcc2; box-shadow: 0 10px 26px -18px color-mix(in srgb, var(--bp) 55%, transparent); }
+@media (hover: hover) { .course-grid .course-card.has-cover:hover { border-color: var(--gp); box-shadow: 0 16px 34px -18px color-mix(in srgb, var(--bp) 60%, transparent); } }
+.course-card .name { font-size: 1.05rem; font-weight: 700; }
+
+/* หน้ารายวิชา: หัวรายวิชามีปก */
+.course-hero { display: flex; gap: 18px; align-items: center; padding: 18px 20px; margin: 10px 0 18px; border-radius: 22px; color: #fff; border: 2px solid var(--gp);
+  background: radial-gradient(circle at 90% 10%, color-mix(in srgb, color-mix(in srgb, var(--gp) 77%, #fff) 25%, transparent), transparent 45%), linear-gradient(135deg, color-mix(in srgb, var(--bp) 93%, #fff), color-mix(in srgb, var(--bp) 61%, #000)); box-shadow: 0 18px 40px -24px color-mix(in srgb, color-mix(in srgb, var(--bp) 61%, #000) 70%, transparent); }
+.ch-cover { flex: none; width: 92px; }
+.ch-cover:empty { display: none; }
+.ch-cover .cc-cover { width: 92px; }
+.ch-meta { font-size: .9rem; opacity: .95; }
+.ch-meta .type-tag { margin-right: 6px; }
+.course-hero h1 { margin: 2px 0; color: #fff; font-size: clamp(1.3rem, 3vw, 1.8rem); line-height: 1.2; }
+.ch-sem { color: color-mix(in srgb, var(--gp) 57%, #fff); font-size: .9rem; font-weight: 600; }
+@media (max-width: 520px) { .course-hero { padding: 14px; gap: 12px; } .ch-cover, .ch-cover .cc-cover { width: 70px; } }
+@media (prefers-reduced-motion: no-preference) {
+  .welcome, .course-hero, .pl-hero { animation: rise .5s ease-out both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+}
+/* ปรับ: ข้อความใต้ภาพ (ไม่ทับภาพ) · โทรศัพท์ภาพเตี้ยลง ฟอร์มขึ้นเร็ว */
+.pl-copy { position: static; padding: 18px 24px 22px; background: color-mix(in srgb, var(--bp) 48%, #000); }
+.pl-hero .ill { aspect-ratio: 16 / 10; }
+@media (max-width: 860px) { .pl-hero .ill { aspect-ratio: 16 / 8; } .pl-feat { display: none; } .pl-copy { padding: 12px 16px 14px; } .pl-copy p { margin: 0; font-size: .9rem; } }
+.cc-body .score-pill ~ .code { padding-right: 56px; }
+
+/* =================== หน้าเข้าสู่ระบบ: ม่วงเข้ม + ทอง (ตามแบบที่ผู้ใช้เลือก) =================== */
+.lux-login { --lx-gold: color-mix(in srgb, var(--gp) 80%, #fff); --lx-gold-2: var(--gp); --lx-ink: #f4effc; --lx-dim: #c9bfe0;
+  min-height: 100vh; min-height: 100dvh; color: var(--lx-ink);
+  background: radial-gradient(120% 60% at 50% 0%, #3b2370 0%, rgba(59, 35, 112, 0) 60%), radial-gradient(80% 50% at 100% 100%, #2b1858 0%, rgba(43, 24, 88, 0) 70%), #1a1033;
+  padding: calc(env(safe-area-inset-top, 0px) + 22px) 16px calc(env(safe-area-inset-bottom, 0px) + 22px); }
+.lux-col { max-width: 440px; margin: 0 auto; display: flex; flex-direction: column; align-items: stretch; }
+.lux-brand { text-align: center; margin-bottom: 4px; }
+.lux-logo { width: 62px; height: 62px; object-fit: contain; border-radius: 50%; background: #fff; padding: 3px; box-shadow: 0 0 0 2px var(--lx-gold), 0 0 24px color-mix(in srgb, color-mix(in srgb, var(--gp) 80%, #fff) 35%, transparent); }
+.lux-name { margin-top: 8px; font-size: 1.2rem; font-weight: 700; line-height: 1.25; color: #fff; text-wrap: balance; }
+.lux-star { color: var(--lx-gold); margin-right: 6px; }
+.lux-sub { font-size: .82rem; color: var(--lx-gold); letter-spacing: .06em; font-weight: 600; }
+.lux-hero { margin: 10px -16px 6px; }
+.lux-hero img { display: block; width: 100%; height: auto; aspect-ratio: 940 / 550; object-fit: cover;
+  -webkit-mask-image: radial-gradient(ellipse 72% 70% at 50% 48%, #000 62%, transparent 100%); mask-image: radial-gradient(ellipse 72% 70% at 50% 48%, #000 62%, transparent 100%); }
+.lux-title { margin: 0; text-align: center; font-size: clamp(1.15rem, 4.6vw, 1.35rem); font-weight: 700; line-height: 1.3; color: #fff; text-wrap: balance; }
+.lux-lead { margin: 2px 0 18px; text-align: center; color: var(--lx-dim); }
+.lux-form { display: grid; gap: 12px; }
+.lux-field { position: relative; display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 0 14px; border-radius: 14px;
+  background: rgba(255, 255, 255, .06); border: 1.5px solid color-mix(in srgb, color-mix(in srgb, var(--gp) 80%, #fff) 75%, transparent); transition: border-color .15s, box-shadow .15s; }
+.lux-field:focus-within { border-color: var(--lx-gold); box-shadow: 0 0 0 3px color-mix(in srgb, color-mix(in srgb, var(--gp) 80%, #fff) 22%, transparent); }
+.lux-field .lx-ic { flex: none; width: 22px; height: 22px; color: var(--lx-gold); }
+.lux-field .lx-ic svg { width: 100%; height: 100%; }
+.lux-field input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: #fff; font: inherit; font-size: 16px; padding: 14px 0; box-shadow: none; }
+.lux-field input::placeholder { color: #a99bc9; }
+.lux-field input:-webkit-autofill { -webkit-text-fill-color: #fff; -webkit-box-shadow: 0 0 0 40px #2a1a4d inset; caret-color: #fff; }
+.lux-field.pw-wrap button { position: static; transform: none; flex: none; color: var(--lx-gold); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.lux-hint { font-size: .82rem; color: var(--lx-dim); margin-top: -4px; }
+.lux-remember { display: flex; align-items: center; gap: 8px; font-size: .92rem; color: var(--lx-dim); }
+.lux-remember input { accent-color: var(--lx-gold); width: 18px; height: 18px; }
+.lux-login .err { color: #ffb4b4; font-weight: 600; min-height: 0; }
+.lux-login .err:empty { display: none; }
+.lux-btn { font: inherit; font-size: 1.1rem; font-weight: 700; color: #2a1a00; min-height: 54px; border-radius: 14px; border: 0; cursor: pointer; margin-top: 4px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--gp) 50%, #fff) 0%, color-mix(in srgb, var(--gp) 80%, #fff) 55%, var(--gp) 100%); box-shadow: 0 10px 28px -10px color-mix(in srgb, color-mix(in srgb, var(--gp) 80%, #fff) 70%, transparent), inset 0 1px 0 rgba(255, 255, 255, .6); }
+.lux-btn:active { transform: translateY(1px); }
+.lux-btn:disabled { opacity: .8; }
+.lux-btn .spin { border-color: rgba(42, 26, 0, .25); border-top-color: #2a1a00; }
+.lux-demo { display: grid; gap: 8px; margin-top: 20px; }
+.lux-or { display: flex; align-items: center; gap: 10px; color: var(--lx-gold); font-size: .88rem; }
+.lux-or::before, .lux-or::after { content: ""; flex: 1; height: 1px; background: color-mix(in srgb, color-mix(in srgb, var(--gp) 80%, #fff) 35%, transparent); }
+.lux-demo button { font: inherit; font-size: .9rem; color: var(--lx-ink); background: rgba(255, 255, 255, .07); border: 1px solid rgba(201, 191, 224, .3); border-radius: 12px; padding: 10px; cursor: pointer; }
+.lux-foot { margin-top: 22px; text-align: center; font-size: .82rem; color: #9d90bd; line-height: 1.7; }
+.lux-foot b { color: var(--lx-gold); font-weight: 600; }
+@media (min-width: 700px) { .lux-col { padding: 26px 30px 22px; border-radius: 30px; background: rgba(255, 255, 255, .03); border: 1px solid color-mix(in srgb, color-mix(in srgb, var(--gp) 80%, #fff) 25%, transparent); box-shadow: 0 30px 80px -30px rgba(0, 0, 0, .7); } .lux-hero { margin: 10px -30px 6px; } }
+
+/* ---------- หน้าเข้าสู่ระบบ: โทนเขียว–ขาว (แทนม่วง) ---------- */
+.lux-login { --lx-gold: var(--gp); --lx-ink: color-mix(in srgb, var(--bp) 58%, #000); --lx-dim: #4f6b60; --lx-green: var(--bp);
+  background: radial-gradient(120% 55% at 50% 0%, color-mix(in srgb, var(--bp) 14%, #fff) 0%, color-mix(in srgb, color-mix(in srgb, var(--bp) 14%, #fff) 0%, transparent) 65%), radial-gradient(80% 45% at 100% 100%, color-mix(in srgb, var(--bp) 11%, #fff) 0%, color-mix(in srgb, color-mix(in srgb, var(--bp) 11%, #fff) 0%, transparent) 70%), #ffffff; }
+.lux-logo { box-shadow: 0 0 0 2px var(--lx-gold), 0 6px 20px color-mix(in srgb, var(--bp) 18%, transparent); }
+.lux-name { color: var(--lx-green); }
+.lux-sub { color: color-mix(in srgb, var(--gp) 84%, #000); }
+.lux-hero img { border-radius: 24px; -webkit-mask-image: none; mask-image: none; box-shadow: 0 18px 40px -22px color-mix(in srgb, var(--bp) 50%, transparent); }
+.lux-hero { margin: 12px 0 14px; }
+.lux-title { color: var(--lx-green); }
+.lux-field { background: #fff; border-color: color-mix(in srgb, var(--bp) 38%, #fff); box-shadow: 0 2px 6px color-mix(in srgb, var(--bp) 6%, transparent); }
+.lux-field:focus-within { border-color: var(--lx-green); box-shadow: 0 0 0 3px color-mix(in srgb, var(--bp) 15%, transparent); }
+.lux-field .lx-ic { color: var(--lx-green); }
+.lux-field input { color: var(--lx-ink); }
+.lux-field input::placeholder { color: #8aa398; }
+.lux-field input:-webkit-autofill { -webkit-text-fill-color: var(--lx-ink); -webkit-box-shadow: 0 0 0 40px #fff inset; caret-color: var(--lx-ink); }
+.lux-field.pw-wrap button { color: var(--lx-green); }
+.lux-remember input { accent-color: var(--lx-green); }
+.lux-login .err { color: #b42318; }
+.lux-btn { color: #fff; background: linear-gradient(180deg, color-mix(in srgb, var(--bp) 82%, #fff) 0%, color-mix(in srgb, var(--bp) 93%, #fff) 50%, color-mix(in srgb, var(--bp) 92%, #000) 100%); border: 2px solid var(--lx-gold);
+  box-shadow: 0 12px 26px -12px color-mix(in srgb, var(--bp) 70%, transparent), inset 0 1px 0 rgba(255, 255, 255, .25); }
+.lux-btn .spin { border-color: rgba(255, 255, 255, .3); border-top-color: #fff; }
+.lux-or { color: var(--lx-green); }
+.lux-or::before, .lux-or::after { background: color-mix(in srgb, var(--bp) 19%, #fff); }
+.lux-demo button { color: var(--lx-ink); background: color-mix(in srgb, var(--bp) 5%, #fff); border-color: color-mix(in srgb, var(--bp) 19%, #fff); }
+.lux-foot { color: #6b8279; }
+.lux-foot b { color: var(--lx-green); }
+@media (min-width: 700px) { .lux-col { background: #fff; border: 1px solid color-mix(in srgb, var(--bp) 18%, #fff); box-shadow: 0 30px 70px -36px color-mix(in srgb, var(--bp) 45%, transparent); } .lux-hero { margin: 12px 0 14px; } }
+.lux-hero img { aspect-ratio: 480 / 300; }
+
+/* ---------- หน้าเข้าสู่ระบบ: ภาพถ่ายนักศึกษาเต็มจอ + การ์ดกระจกฝ้า ---------- */
+.lux-login { position: relative; isolation: isolate; color: #fff;
+  background: color-mix(in srgb, var(--bp) 95%, #000) var(--login-bg, url("../img/login-bg.jpg")) center 70% / cover no-repeat; }
+.lux-login::before { content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--bp) 92%, transparent) 0%, color-mix(in srgb, var(--bp) 72%, transparent) 30%, color-mix(in srgb, var(--bp) 25%, transparent) 62%, color-mix(in srgb, color-mix(in srgb, var(--bp) 41%, #000) 10%, transparent) 100%); }
+.lux-col, .lux-col:is(*) { background: none !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; }
+.lux-brand { margin-top: 4px; }
+.lux-logo { box-shadow: 0 0 0 2px #fff, 0 6px 20px rgba(0, 0, 0, .25); }
+.lux-name { color: #fff; text-shadow: 0 1px 8px rgba(0, 0, 0, .3); }
+.lux-star { color: color-mix(in srgb, var(--gp) 77%, #fff); }
+.lux-sub { color: color-mix(in srgb, var(--bp) 19%, #fff); }
+.lux-title { margin-top: 18px; color: #fff; font-size: clamp(1.6rem, 6.5vw, 2.1rem); text-shadow: 0 2px 12px rgba(0, 0, 0, .3); }
+.lux-lead { color: color-mix(in srgb, var(--bp) 10%, #fff); margin-bottom: 16px; }
+.lux-glass { padding: 20px 18px 18px; border-radius: 26px; background: rgba(255, 255, 255, .55); border: 1px solid rgba(255, 255, 255, .75);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2); box-shadow: 0 20px 50px -20px rgba(0, 0, 0, .45); color: color-mix(in srgb, var(--bp) 58%, #000); }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .lux-glass { background: rgba(255, 255, 255, .9); } }
+.lux-field { border-radius: 99px; border: 1.8px solid color-mix(in srgb, var(--bp) 88%, #fff); background: #fff; min-height: 54px; padding: 0 18px; }
+.lux-field.pw-wrap button { text-decoration: none; background: color-mix(in srgb, var(--bp) 10%, #fff); border-radius: 99px; padding: 6px 12px; color: var(--bp); font-size: .85rem; }
+.lux-hint { color: color-mix(in srgb, var(--bp) 84%, #000); }
+.lux-remember { color: color-mix(in srgb, var(--bp) 58%, #000); }
+.lux-btn { border-radius: 99px; border: 0; background: linear-gradient(180deg, color-mix(in srgb, var(--bp) 79%, #fff), color-mix(in srgb, var(--bp) 90%, #fff)); box-shadow: 0 10px 24px -10px color-mix(in srgb, var(--bp) 80%, transparent); }
+.lux-help { text-align: center; font-size: .9rem; color: color-mix(in srgb, var(--bp) 84%, #000); }
+.lux-help b { color: var(--bp); text-decoration: underline; text-underline-offset: 3px; }
+.lux-demo { margin-top: 16px; }
+.lux-or { color: var(--bp); }
+.lux-or::before, .lux-or::after { background: color-mix(in srgb, var(--bp) 30%, transparent); }
+.lux-demo button { background: rgba(255, 255, 255, .8); border-color: color-mix(in srgb, var(--bp) 25%, transparent); border-radius: 99px; }
+.lux-foot { color: #fff; text-shadow: 0 1px 6px rgba(0, 0, 0, .6); margin-top: 18vh; }
+@media (min-width: 700px) { .lux-login { background-position: center 82%; } .lux-col { max-width: 420px; } .lux-foot { margin-top: 40vh; } }
+/* การ์ดเข้าสู่ระบบโปร่งใส เห็นภาพนักศึกษาด้านหลัง */
+.lux-login::before { background: linear-gradient(180deg, color-mix(in srgb, var(--bp) 90%, transparent) 0%, color-mix(in srgb, var(--bp) 55%, transparent) 26%, color-mix(in srgb, var(--bp) 8%, transparent) 48%, rgba(0, 0, 0, .05) 100%); }
+.lux-glass { background: rgba(255, 255, 255, .14); border: 1px solid rgba(255, 255, 255, .55); -webkit-backdrop-filter: blur(1.5px); backdrop-filter: blur(1.5px); box-shadow: 0 16px 40px -24px rgba(0, 0, 0, .5); }
+.lux-field { background: rgba(255, 255, 255, .92); }
+.lux-hint, .lux-remember, .lux-help { color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, .85), 0 0 10px rgba(0, 0, 0, .5); }
+.lux-help b { color: color-mix(in srgb, var(--bp) 12%, #fff); }
+.lux-or { color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, .8); } .lux-or::before, .lux-or::after { background: rgba(255, 255, 255, .6); }
+@media (max-width: 699px) { .lux-login { background-position: center 58%; } }
+/* โทรศัพท์: ให้ใบหน้านักศึกษาอยู่ใต้การ์ด · การ์ดกระชับ ไม่เบลอ */
+.lux-glass { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(255, 255, 255, .1); }
+.lux-hint { display: none; }
+@media (max-width: 699px) {
+  .lux-login { background-size: auto 128%; background-position: center top; }
+  .lux-logo { width: 52px; height: 52px; }
+  .lux-title { margin-top: 10px; } .lux-lead { margin-bottom: 12px; }
+  .lux-glass { padding: 14px 14px 12px; } .lux-form { gap: 10px; } .lux-field { min-height: 50px; }
+}
+@media (max-width: 699px) { .lux-foot { display: none; } }
+
+/* =================== ธีมแถบเมนู (เลือกได้ที่เมนู "หน้าตาเว็บไซต์") =================== */
+:root[data-topbar="white"] .topbar { background: #fff; color: var(--ink); border-bottom: 1px solid var(--line); }
+:root[data-topbar="white"] .topbar .brand-name { color: var(--brand); } :root[data-topbar="white"] .topbar .brand-sub, :root[data-topbar="white"] .topbar .user { color: var(--ink-2); }
+:root[data-topbar="white"] .topbar .btn.ghost { color: var(--brand); }
+:root[data-topbar="brand"] .topbar { background: var(--bp); }
+:root[data-topbar="dark"] .topbar { background: #1c211f; }
+:root[data-topbar="gradient"] .topbar { background: linear-gradient(90deg, color-mix(in srgb, var(--bp) 80%, #000), var(--bp) 60%, color-mix(in srgb, var(--bp) 70%, var(--gp))); }
+@media (min-width: 701px) {
+  :root[data-side="brand"] .side, :root[data-side="dark"] .side { padding: 10px; border-radius: 16px; }
+  :root[data-side="brand"] .side { background: color-mix(in srgb, var(--bp) 88%, #000); }
+  :root[data-side="dark"] .side { background: #1f2623; }
+  :root[data-side="brand"] .side a, :root[data-side="dark"] .side a, :root[data-side="brand"] .side .sem, :root[data-side="dark"] .side .sem { color: rgba(255, 255, 255, .85); }
+  :root[data-side="brand"] .side a:hover, :root[data-side="dark"] .side a:hover { background: rgba(255, 255, 255, .1); }
+  :root[data-side="brand"] .side a.on, :root[data-side="dark"] .side a.on { background: var(--gp); color: #1d1a10; }
+  :root[data-side="card"] .side { padding: 10px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); }
+  :root[data-side="pill"] .side a { border-radius: 99px; }
+  :root[data-side="pill"] .side a.on { background: var(--bp); color: #fff; }
+}
+
+/* =================== หน้าตั้งค่า "หน้าตาเว็บไซต์" =================== */
+.brand-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 14px; }
+.bd-h { margin: 0; font-size: 1.05rem; color: var(--brand); }
+.bd-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+.bd-logo { width: 84px; height: 84px; object-fit: contain; border-radius: 50%; background: #fff; border: 2px solid var(--gp); padding: 4px; }
+.bd-presets { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
+.bd-preset { display: flex; align-items: center; gap: 6px; padding: 8px 10px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--surface); font: inherit; font-size: .88rem; color: var(--ink); cursor: pointer; text-align: left; }
+.bd-preset.on { border-color: var(--gp); box-shadow: 0 0 0 2px color-mix(in srgb, var(--gp) 35%, transparent); }
+.bd-sw { flex: none; width: 18px; height: 18px; border-radius: 50%; border: 1px solid rgba(0, 0, 0, .12); }
+.bd-color { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+.bd-color input { width: 48px; height: 36px; padding: 2px; border-radius: 8px; border: 1px solid var(--line); background: #fff; cursor: pointer; }
+.bd-fontdemo { font-family: var(--font); font-size: 1.15rem; padding: 10px 12px; border-radius: 10px; background: var(--surface-2); }
+.bd-bg { width: 110px; height: 160px; border-radius: 12px; background: center / cover no-repeat; border: 2px solid var(--gp); flex: none; }
+.bd-bar { position: sticky; bottom: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; padding: 12px; border-radius: 14px;
+  background: color-mix(in srgb, var(--surface) 92%, transparent); border: 1px solid var(--line); box-shadow: var(--shadow); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+#bTop, #bSide { flex-wrap: wrap; }
